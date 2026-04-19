@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dick Cortes | Agendamento</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #fff;
+}
+
+.card {
+  background: #111;
+  padding: 30px;
+  border-radius: 16px;
+  width: 370px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+h1 {
+  text-align: center;
+  color: gold;
+  margin-bottom: 5px;
+  font-size: 26px;
+}
+
+p {
+  text-align: center;
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  background: #1e1e1e;
+  color: #fff;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border: 1px solid gold;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, gold, #ffcc00);
+  color: #000;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px gold;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 11px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>💈 DICK CORTES</h1>
+  <p>Agende seu corte com estilo e precisão</p>
+
+  <input type="text" id="nome" placeholder="Seu nome completo">
+
+  <select id="servico">
+    <option value="">Selecione o serviço</option>
+    <option value="Corte Masculino - R$15">✂️ Corte Masculino — R$15</option>
+    <option value="Corte + Barba - R$25">💈 Corte + Barba — R$25</option>
+    <option value="Somente Barba - R$10">🪒 Somente Barba — R$10</option>
+  </select>
+
+  <input type="date" id="data">
+  <input type="time" id="hora">
+
+  <button onclick="agendar()">AGENDAR AGORA</button>
+
+  <div class="footer">
+    Atendimento rápido via WhatsApp
+  </div>
+
+</div>
+
+<script>
+function agendar() {
+
+  let nome = document.getElementById("nome").value;
+  let servico = document.getElementById("servico").value;
+  let data = document.getElementById("data").value;
+  let hora = document.getElementById("hora").value;
+
+  if (!nome || !servico || !data || !hora) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  // 📅 Formata data (DD/MM/AAAA)
+  let dataFormatada = data.split("-").reverse().join("/");
+
+  // 💬 Mensagem profissional
+  let mensagem =
+`💈 *DICK CORTES - AGENDAMENTO* 💈%0A%0A` +
+`👤 *Nome:* ${nome}%0A` +
+`✂️ *Serviço:* ${servico}%0A` +
+`📅 *Data:* ${dataFormatada}%0A` +
+`⏰ *Horário:* ${hora}%0A%0A` +
+`🔥 _Confirme meu agendamento, por favor!_`;
+
+  // 📲 Número da barbearia (TROQUE AQUI)
+  let numero = "5571991029775";
+
+  // 🔗 Link WhatsApp
+  let url = `https://wa.me/${numero}?text=${mensagem}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
